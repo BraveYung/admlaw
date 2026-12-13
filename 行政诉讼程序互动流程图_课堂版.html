@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行政诉讼程序 · 一审、二审与再审</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:#132e51;--blue:#185cc2;--line:#dce6f2;--shadow:0 4px 16px #1b386908;--sz:clamp(15px,1.15vw,20px)}
+body{margin:0;background:#eff4fb}button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{border:0;background:transparent;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .16s,box-shadow .16s,color .16s}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #409aef;outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}svg.icon{width:1.2em;height:1.2em;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main{max-width:2100px;margin:auto;width:96%}.bar{display:flex;align-items:center;justify-content:space-between;height:clamp(70px,9.2vh,96px)}
+.brand,.tools,nav,.legend,.barhead,.actions,.dest,.strip,.cap,.mhead,.chartTitle{display:flex;align-items:center}
+.brand{gap:13px}.brand b{display:grid;place-items:center;width:1.85em;height:1.85em;background:linear-gradient(140deg,#297ae2,#123f95);font-size:clamp(23px,1.8vw,32px);color:white;border-radius:12px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,1.78vw,34px);letter-spacing:.045em;line-height:1.22}.brand small{font-size:clamp(11px,.85vw,16px);color:#647c98;display:block;letter-spacing:.14em;margin-top:4px}
+nav{height:100%;gap:clamp(20px,3.5vw,90px)}nav button{height:100%;padding:0 10px;position:relative;font-size:clamp(17px,1.4vw,25px);font-weight:600;color:#59708d}nav button.on,nav button:hover{color:#155dc4}nav button.on:after{content:'';position:absolute;bottom:0;background:#1d69d7;height:4px;border-radius:4px 4px 0 0;width:100%}
+.tools{gap:12px}.tool,.minor{border:1px solid #d2deee;border-radius:9px;padding:10px 14px;color:#234771;font-weight:500;font-size:clamp(14px,1.05vw,19px);background:#fff}.tool:hover,.minor:hover:not(:disabled){background:#ecf4ff;color:var(--blue)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,30.5vw,610px);gap:1.3vw;padding:clamp(12px,2.1vh,26px) 0;height:calc(100dvh - clamp(70px,9.2vh,96px) - 1px);min-height:625px}
+section,aside{background:white;box-shadow:var(--shadow);border:1px solid #dce6f1;border-radius:17px;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.barhead,.strip{justify-content:space-between;padding:0 2.8%;flex-shrink:0}
+.barhead{height:clamp(52px,7vh,82px);border-bottom:1px solid #e4edf6}.chartTitle{font-size:clamp(17px,1.32vw,25px);gap:9px;font-weight:700}.chartTitle .icon{color:#206bd4}
+.legend{gap:1.35vw;font-size:clamp(13px,.97vw,18px);color:#506783}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:.77em;height:.77em;border-radius:3px;border:1.5px solid var(--bd);background:var(--bg)}
+.p{--ink:#164e99;--bg:#ecf4ff;--bd:#8ab8f5}.j{--ink:#8c4d03;--bg:#fff6e4;--bd:#e9b55e}.r{--ink:#066960;--bg:#e5f8f4;--bd:#65c3b2}
+#graph{position:relative;flex:1;min-height:0;background-color:#fbfdff;background-image:radial-gradient(#dfe8f5 .8px,transparent .95px);background-size:19px 19px;container-type:size}
+#edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{width:26.5%;max-width:285px;height:var(--height);border-radius:clamp(8px,.74vw,15px);position:absolute;transform:translate(-50%,-50%);font-size:min(2.13cqw,3.55cqh,27px);font-weight:600;white-space:nowrap;gap:.52em;background:var(--bg);border:1.4px solid var(--bd);color:var(--ink);box-shadow:0 2px 3px #13365f09}
+.node .icon{width:1.14em;height:1.14em}.node:hover{box-shadow:0 0 0 3px #297fe321;border-color:#4181d6}
+.node.selected{background:linear-gradient(108deg,#1466d3,#2053b8);color:#fff;border-color:#1b60c9;box-shadow:0 0 0 4px #dbebff,0 5px 12px #1f61b83a}
+.edgeLabel{position:absolute;transform:translate(-50%,-50%);background:#fbfdff;color:#526e92;font-size:min(1.6cqw,2.47cqh);padding:0 4px;white-space:nowrap;line-height:1.2}
+.strip{border-top:1px solid #e5edf7;min-height:clamp(42px,5.8vh,64px);font-size:clamp(13px,.99vw,18px);color:#59718e;gap:10px}.strip span{display:inline-flex;align-items:center;gap:.5em}.strip button{color:#215ca7;white-space:nowrap}
+#hero{background:linear-gradient(116deg,#103b81,#1a5bbe);position:relative;color:white;padding:clamp(17px,2.7vh,36px) 6.3%;isolation:isolate;flex:none}#hero>svg{position:absolute;right:-3%;height:105%;bottom:0;color:#d5ebff;opacity:.27;z-index:-1}
+#hero small{font-size:clamp(13px,.98vw,19px);color:#d4e6ff;letter-spacing:.05em}#hero h2{font-size:clamp(24px,1.9vw,37px);margin-top:.31em;line-height:1.35;letter-spacing:.02em}
+#explanation{overflow:auto;flex:1;padding:clamp(17px,2.7vh,34px) 6.3%;font-size:var(--sz);scrollbar-width:thin;scrollbar-color:#c4d6eb transparent}
+.cap{font-size:1.04em;font-weight:700;gap:8px;color:#163662;margin-bottom:.68em}.cap .icon{color:var(--blue)}
+#explanation p{line-height:1.78;color:#2a405d;margin:.62em 0;text-align:justify;overflow-wrap:anywhere}strong{color:#0d5cc1}
+.law{border-top:1px solid #e1eaf5;margin-top:1.15em;padding-top:1em}.refs{display:flex;flex-direction:column;gap:.38em;font-size:.9em;color:#466486;line-height:1.55}.refs a{text-decoration:none;display:block}.refs a:hover{color:var(--blue);text-decoration:underline}.refs .icon{width:1em;height:1em;margin-left:.3em;opacity:.72}
+details{padding:.87em 1em;background:#f1f6fe;border-radius:11px;margin-top:1.2em;color:#254879}summary{cursor:pointer;list-style:none;font-size:.93em;line-height:1.6}summary::-webkit-details-marker{display:none}summary .cap{color:#1a56a8;font-size:1em;margin-bottom:.32em}summary .cap:after{content:'展开答案 ＋';margin-left:auto;font-weight:400;font-size:.91em}details[open] .cap:after{content:'收起答案 −'}#explanation details p{font-size:.93em;border-top:1px solid #d5e3f6;padding-top:.63em;margin-bottom:0}
+.actions{padding:clamp(12px,1.95vh,20px) 5%;border-top:1px solid var(--line);gap:10px;justify-content:space-between}.dest{gap:8px;flex:1;justify-content:flex-end}.forward{font-weight:600;color:white;background:#1c61c8;border-radius:9px;min-height:2.85em;padding:6px 1em;font-size:var(--sz);line-height:1.35;flex:1;max-width:73%}.dest .forward:nth-child(2){background:#e7f0ff;color:#1d56a5}.forward:hover{box-shadow:inset 0 0 0 100px #001c5e17}.minor{min-height:2.85em;padding:7px 11px;white-space:nowrap}
+.dest.multi .forward{font-size:clamp(14px,1.02vw,19px);padding:5px 4px;white-space:normal;text-wrap:balance;min-width:0}
+#hide{display:none}dialog{border:0;border-radius:17px;box-shadow:0 20px 70px #0b2a5444;color:#14365e;width:min(790px,95vw);max-height:90dvh;padding:0}dialog::backdrop{background:#09234673} .mhead{padding:18px 5%;background:white;justify-content:space-between;position:sticky;top:0;border-bottom:1px solid #dde6f2}.mhead h2{font-size:21px}.mhead button,#hide{width:34px;height:34px;border-radius:50%;background:#e9f2ff;color:#1c58ab}.tbody{padding:0 5% 20px}.tbody h3{color:#1458b4;font-size:17px;margin:18px 0 7px}.time{display:grid;width:100%;grid-template-columns:30% 19% 1fr 18px;gap:6px;text-align:left;justify-content:start;padding:11px 0;line-height:1.5;border-bottom:1px solid #e6edf7;font-size:15px}.time:hover{background:#eff6ff}.time span:nth-child(3){color:#506987}.note{color:#56718e;margin:14px 0;font-size:14px;line-height:1.7}
+@media(max-height:780px){#hero{padding:14px 6%}#explanation{padding:14px 5.5%}#explanation p{line-height:1.63;margin:.5em 0}.law,details{margin-top:.85em}.law{padding-top:.7em}.cap{margin-bottom:.4em}.actions{padding:10px 4%}}
+@media(max-width:1120px){.bar,main{width:97%}main{grid-template-columns:minmax(0,1fr) 333px;gap:12px}.tool{padding:9px}.tools{gap:7px}nav{gap:12px}.brand{gap:9px}.legend{gap:10px}.strip{font-size:12px}.node{font-size:min(2.32cqw,3.6cqh)}}
+@media(max-width:940px){.bar{height:auto;flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%;height:53px;justify-content:space-evenly}.bar,main{width:95%}main{display:block;height:auto;min-height:0;padding:13px 0}section{height:clamp(560px,calc(100dvh - 140px),890px)}aside{display:none;position:fixed;inset:auto 0 0;z-index:2;max-height:80dvh;box-shadow:0 0 0 100vh #061f4c66;border-radius:17px 17px 0 0}aside.show{display:flex}body:has(aside.show){overflow:hidden}#hide{display:flex;position:absolute;right:16px;top:18px}.actions,#explanation,#hero{padding:16px 5%}.node{font-size:min(2.5cqw,3.6cqh)}.legend{font-size:13px}.edgeLabel{font-size:1.9cqw}}
+@media(max-width:600px){.brand b{font-size:19px}.brand h1{font-size:19px}.brand small{font-size:10px}.tool{font-size:13px;padding:7px;gap:4px}.tool:last-child span{display:none}.tool:last-child{padding:8px}nav{height:49px}nav button{font-size:16px}.node{font-size:clamp(12px,3.55cqw,19px);white-space:normal;padding:0 5px;line-height:1.36;text-wrap:balance;width:29.8%}.node .icon,.strip span svg{display:none}.strip{padding:0 9px;font-size:11px}.legend{font-size:11px;gap:6px}.legend span{gap:3px}.chartTitle{font-size:14px;gap:4px}.edgeLabel{font-size:11px}section{min-height:555px}.time{font-size:13px;grid-template-columns:27% 20% 1fr 15px}.barhead{height:46px}}
+@media print{header,.strip,.actions,#hide,dialog{display:none!important}main{width:100%;height:96vh;display:block}section{height:100%}aside{display:none!important}*{print-color-adjust:exact}}
+.dest.four{display:grid;grid-template-columns:1fr 1fr;gap:5px}.dest.four .forward{max-width:none;min-height:2.15em}.dest.four .forward:nth-child(n+2){background:#e7f0ff;color:#1d56a5}
+@media(max-width:355px){.brand small,.brand b{display:none}.legend{font-size:10px}.chartTitle{font-size:13px}.chartTitle .icon{display:none}.minor{padding:6px}.actions{gap:6px}.dest{gap:5px}}
+</style></head><body>
+<header><div class="bar">
+<div class="brand"><b data-i="court"></b><div><h1>行政诉讼程序</h1><small>行政法与行政诉讼法</small></div></div>
+<nav aria-label="选择审判程序"><button>一审程序</button><button>二审程序</button><button>再审程序</button></nav>
+<div class="tools"><button id="clock" class="tool"><i data-i="clock"></i>期限速查</button><button class="tool" id="full" aria-label="全屏展示"><i data-i="full"></i><span>全屏展示</span></button></div>
+</div></header>
+<main>
+<section><div class="barhead"><div class="chartTitle"><i data-i="tree"></i><span id="stage"></span></div><div class="legend"><span><i class="p"></i>程序节点</span><span><i class="j"></i>审查与裁判</span><span><i class="r"></i>处理结果</span></div></div>
+<div id="graph"></div>
+<div class="strip"><span><i data-i="pointer"></i>点击节点查看要点、法条与课堂思考</span><button id="reset"><i data-i="reset"></i>重新演示</button></div>
+</section>
+<aside id="panel" aria-label="节点讲解">
+<div id="hero">
+<svg aria-hidden="true" viewBox="0 0 195 132" fill="none" stroke="currentColor" stroke-width="1.3">
+<defs><g id="col"><path d="M0 0H18V4H0ZM2 4H16V8H2ZM4 8L3 59H15L14 8ZM1 59H17V63H1ZM-1 63H19V67H-1Z"/><path d="M7 10L6 56M11 10L12 56"/></g></defs>
+<path d="M4 53L102 6L200 53ZM22 49L102 12L182 49ZM4 53V58H200V53M10 58V62H194V58M2 130H202M8 125H196"/>
+<circle cx="102" cy="34" r="10"/><path d="M102 27L104 32L110 32L105 36L107 41L102 38L97 41L99 36L94 32H100Z"/>
+<use href="#col" x="15" y="62"/><use href="#col" x="43" y="62"/><use href="#col" x="71" y="62"/><use href="#col" x="115" y="62"/><use href="#col" x="143" y="62"/><use href="#col" x="171" y="62"/>
+</svg>
+<small id="group"></small><h2 id="title" aria-live="polite"></h2><button id="hide" aria-label="收起讲解"><i data-i="close"></i></button></div>
+<div id="explanation"></div><div class="actions"><button class="minor" id="prev"><i data-i="left"></i>上一步</button><div class="dest" id="dest"></div></div>
+</aside>
+</main>
+<dialog id="times" aria-labelledby="timeTitle"><div class="mhead"><h2 id="timeTitle">诉讼期限速查</h2><button id="close" aria-label="关闭"><i data-i="close"></i></button></div><div class="tbody" id="list"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),paths={
+court:'M2 8L12 3L22 8V9H2ZM5 12V18M10 12V18M14 12V18M19 12V18M3 20H21M1 23H23',
+file:'M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14',
+people:'M7 13A4 4 0 1 0 7 5A4 4 0 1 0 7 13M1 21V19Q1 16 5 16H9Q13 16 13 19V21M15 5A4 4 0 0 1 15 13M16 16Q22 16 22 20V21',
+user:'M12 12A4.5 4.5 0 1 0 12 3A4.5 4.5 0 1 0 12 12M4 21V19Q4 15 9 15H15Q20 15 20 19V21',
+copy:'M8 3H21V17H8ZM4 7H3V21H16V20M12 8H17M12 12H15',
+folder:'M2 5H10L12 8H22V20H2ZM2 11H22',
+search:'M10 18A7.5 7.5 0 1 0 10 3A7.5 7.5 0 1 0 10 18M16 16L22 22M7 10L9 12L13 8',
+scale:'M12 2V21M6 21H18M2 6L12 4L22 6M5 6L1 15Q5 19 9 15L5 6M19 6L15 15Q19 19 23 15L19 6M1 15H9M15 15H23',
+up:'M4 19L20 3M7 3H20V16',edit:'M14 5L19 10M3 21L9 20L22 7L17 2L4 15ZM13 21H22',exit:'M10 3H3V21H10M8 12H22M17 7L22 12L17 17',
+check:'M21.5 12A9.5 9.5 0 1 1 2.5 12A9.5 9.5 0 1 1 21.5 12M7 12L11 16L17 9',
+stop:'M21.5 12A9.5 9.5 0 1 1 2.5 12A9.5 9.5 0 1 1 21.5 12M7 12H17',
+agree:'M2 6L8 4L12 6L16 4L22 6V15L18 18L16 20L12 21L2 14ZM12 6L7 11Q9 14 13 10L20 16M13 17L16 20M16 15L18 18',
+clock:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14',
+full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',tree:'M8 2H16V8H8ZM12 8V12M5 16V12H19V16M2 16H8V22H2ZM16 16H22V22H16Z',
+pointer:'M4 3L21 11L14 13L11 21ZM14 14L21 21',reset:'M3 4V10H9M3 10A9 9 0 1 1 5 18',
+back:'M9 4L2 11L9 18M2 11H15Q22 11 22 20',left:'M15 5L8 12L15 19',right:'M9 5L16 12L9 19',close:'M5 5L19 19M5 19L19 5',
+book:'M12 6Q6 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q18 3 12 6V21',question:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M9 9A3 3 0 1 1 13 12Q12 12 12 14M12 17V17.2',
+link:'M13 3H21V11M21 3L11 13M10 5H4V21H19V15'};
+function ic(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=ic(el.dataset.i))
+const tables=["A|50|0|p|file|提起诉讼|起诉与受理|先判断能否直接起诉。法律规定复议前置的事项，须先申请行政复议。|原告须具有起诉资格，有明确的被告、具体的诉讼请求和事实根据。案件须属于行政诉讼受案范围和受诉法院管辖范围。|向法院提交起诉状并按被告人数提供副本。书写确有困难的，可以口头起诉。|法44、49、50；复23|D R|对当场作出的行政处罚不服，能直接起诉吗？|应先申请行政复议。对复议决定不服的，才可依法起诉。注意区分当场作出和当场送达。\nD|30|1|p|user|直接起诉|起诉期限|允许直接起诉的，通常应在知道或应当知道行政行为的内容和实施主体之日起 **6个月内** 提起。法律另有规定的除外。|未告知起诉期限时，从知道或应当知道起诉期限时起算，但从知道或应当知道行为内容和实施主体时起最长不超过 **1年**。|从行政行为作出之日起，因不动产物权直接变动提起的诉讼最长20年，其他案件最长5年。另须审查期限扣除、延长等规定。|法46、48；释64、65；期2—5|C|只知道行政行为的内容，尚无法确定实施主体，通常的6个月开始计算了吗？|还应判断当事人是否应当知道实施主体。如果既不知道也不应当知道，通常的6个月尚未起算。\nR|70|1|p|copy|复议后起诉|起诉期限|可选择复议的案件，当事人也可先申请复议。复议前置的典型情形包括对当场作出的行政处罚不服、对行政机关依据《政府信息公开条例》第14至16条作出的全部或部分不予公开决定不服等。|对复议决定、不予受理决定或驳回申请决定起诉，通常自决定书送达之日起 **15日内** 提出。应告知而未告知诉权或期限的，适用特别规则。|复议机关逾期不作决定的，一般自复议期满之日起 **15日内** 起诉。法律另有规定的从其规定。|法44、45；复23、34；例30、31；期6|C|行政机关明示拒绝履职，是否当然适用不履职复议前置？|明示拒绝不属于《行政复议法》第23条第1款第3项所称未履职。仍须检查有无其他复议前置规定。\nC|50|2|j|search|立案审查|起诉与受理|符合起诉条件且未超期的，应当当场登记立案。当场不能判断的，法院应接收起诉状，出具注明收件日期的书面凭证。|法院应在接收起诉状后 **7日内** 决定是否立案。届时仍不能判断的，应当先予立案。|材料欠缺时先指导补正。法院既不立案又不作出不予立案裁定的，当事人可向上一级法院起诉。|法51、52；释53—55；期1|L M N|法院能否一律等到第7日再决定立案？|能当场判断符合条件的，应当当场登记立案。7日规则针对当场不能判断的情况。\nM|16|2|p|edit|补正材料|起诉与受理|起诉状内容或材料不全，法院应作指导和说明，一次性全面告知需要补正的内容、材料及期限。|在指定期限内补正并符合条件的，登记立案。拒绝补正或补正后仍不符合条件的，法院退回诉状并记录在册。|当事人坚持起诉的，法院应作出不予立案裁定，说明理由。|法51；释54、55|C|起诉状有遗漏，可以直接拒收吗？|不能。应当指导、释明并一次性告知补正事项。\nN|84|2|r|stop|不予立案|程序性裁定|立案前能够判断起诉不符合条件的，法院依法裁定不予立案，并在裁定书中说明理由。|例如，法律规定必须先申请行政复议，当事人未经复议直接起诉。|原告不服，可在裁定书送达之日起 **10日内** 提起上诉。|法51、85；释56、101|B|立案后才发现不符合起诉条件，应如何处理？|对无法补正且属于法定情形的，应裁定驳回起诉。\nL|50|3|p|folder|登记立案|审理准备|立案后确定审判组织和适用程序，办理送达、答辩、举证等事项。|按普通程序，法院自立案之日起 **5日内** 发送起诉状副本。被告自收到副本之日起 **15日内** 提交证据、规范性文件和答辩状。|法院收到答辩状后 **5日内** 将副本发送原告。简易程序另有规定。|法34、67；释104|O S Y X|被告不提交答辩状，法院还能审理吗？|可以。不答辩不影响审理。无正当理由不举证或逾期举证，原则上视为没有相应证据。\nY|16|3|j|court|管辖异议|审理准备|被告对管辖有异议，应在收到起诉状副本之日起 **15日内** 提出。异议成立的，法院裁定移送有管辖权的法院。异议不成立的，裁定驳回。|不服一审管辖异议裁定的，可以在裁定书送达之日起 **10日内** 提起上诉。这里上诉的对象仅是管辖异议裁定。|发回重审或按一审程序再审时提出管辖异议，法院不予审查。|法85；释10、11、101|B L|法院驳回管辖异议，是否意味着驳回原告的起诉？|驳回管辖异议仅表明该异议未获支持，法院仍可依法继续审理案件。\nX|84|3|r|stop|驳回起诉|程序性裁定|已立案后发现不符合起诉条件、无正当事由超过起诉期限、错列被告且拒绝变更等法定情形，应裁定驳回起诉。|能补正或更正的，应先指定期间责令补正或更正。经阅卷、调查或询问，认为无需开庭的，可直接裁定驳回起诉。|不服一审驳回起诉裁定，可自裁定书送达之日起 **10日内** 上诉。|法85；释69、101|B|驳回起诉和驳回诉讼请求的区别是什么？|前者用裁定解决起诉是否符合条件的问题，后者用判决对诉讼请求作实体判断。\nO|30|4|p|people|普通程序|审判组织与审限|由审判员组成合议庭，或者由审判员和人民陪审员组成合议庭。成员为 **3人以上的单数**。|法院一般应在立案之日起 **6个月内** 作出第一审判决。特殊情况需延长，报高级法院批准。高级法院审理的一审案件，报最高法院批准。|公告、鉴定、调解、中止诉讼等法定期间不计入审限。|法67、68、81；释50|H|发回重审的案件可以适用简易程序吗？|不可以。发回重审应另行组成合议庭，按审判监督程序再审的案件也不得适用简易程序。\nS|70|4|p|user|简易程序|审判组织与审限|事实清楚、权利义务关系明确、争议不大，且属于依法当场作出行政行为、涉及款额 **2000元以下** 或政府信息公开案件之一的，可以适用。|其他一审案件经各方同意也可适用。发回重审和再审案件除外。由审判员一人独任审理，立案之日起 **45日内** 审结。|举证期限不得超过15日。发现不宜适用的，应裁定转为普通程序，审限从原立案之日起计算。|法82—84；释102—105|H O|罚款5万元的案件能否适用简易程序？|金额超过2000元不能单独作为否定理由。仍要看有无其他适用条件、各方是否同意，以及有无法定排除情形。\nH|50|5|p|court|开庭审理|法庭审理|宣布开庭、核对身份、告知权利义务并处理回避事项。法庭调查中举证、质证，随后进行法庭辩论，听取最后意见。|行政案件原则上公开审理。涉及国家秘密、个人隐私等依法不公开，涉及商业秘密的，经当事人申请可以不公开。|诉讼期间原则上不停止行政行为的执行。法律规定的例外情形，由法院裁定停止执行。|法34、43、54—58、101|J W T|被告无正当理由拒不到庭会怎样？|经传票传唤无正当理由拒不到庭，或未经法庭许可中途退庭，法院可以缺席判决。\nW|16|5|r|exit|准予撤诉|其他结案方式|原告在法院宣告判决或裁定前申请撤诉，是否准许由法院裁定。被告改变行政行为后，原告同意并申请撤诉的，也须经法院审查。|原告经传票传唤无正当理由拒不到庭，或未经许可中途退庭的，可以按撤诉处理。|法院裁定准许撤诉后，以相同事实和理由再次起诉的，法院不予立案。|法58、62、74；释60|A|被告主动撤销处罚决定，诉讼自动结束吗？|不会自动结束。原告可申请撤诉，由法院裁定。原告仍要求确认原行为违法的，法院依法审理。\nT|84|5|r|agree|调解结案|其他结案方式|行政案件原则上不适用调解。行政赔偿、补偿案件，以及行政机关行使法律、法规规定的自由裁量权的案件，可以调解。|调解须自愿、合法，不得损害国家利益、社会公共利益和他人合法权益。|未能达成调解协议的，依法继续审理并裁判。调解也可以在开庭前进行。|法60、101|F|双方都同意，就能调解所有行政案件吗？|不能。双方自愿仍须以案件属于法定可调解范围为前提。\nJ|50|6|j|scale|一审裁判|裁判与送达|法院根据审理结果，依法判决驳回诉讼请求、撤销或部分撤销、履行、给付、确认违法、确认无效或变更等。程序事项依法作出裁定。|判决一律公开宣告。当庭宣判的，**10日内** 发送判决书。定期宣判的，宣判后立即发给判决书。|宣判时应告知上诉权利、期限和上诉法院。判决上诉期为 **15日**，可上诉裁定为 **10日**，均自文书送达之日起计算。|法69—80、85；释101|U E|不公开审理的案件，宣判也不公开吗？|无论是否公开审理，法院一律公开宣告判决。\nU|30|7|r|up|依法上诉|一审与二审的衔接|有上诉权的当事人在法定期限内对一审判决或可上诉裁定提起上诉，由上一级法院审理。|可以上诉的一审裁定包括不予立案、驳回起诉、管辖异议裁定。|判决书与裁定书的上诉期不同，应分别判断。|法29、85；释101|B|判决驳回诉讼请求，上诉期限是10日吗？|是15日。先识别文书类型，再判断期限。\nE|70|7|r|check|期满未上诉|裁判效力|对依法可以上诉的一审判决或裁定，所有享有上诉权的当事人在各自上诉期内均未上诉的，裁判发生法律效力。|当事人应当履行生效裁判。认为生效裁判确有错误的，可以依照法定条件申请再审。|再审须经法定程序启动，案件不会自动转入再审。|法85、90、94|F|一审后未上诉，是否绝对不能申请再审？|仍可依法申请。法院将审查申请期限、法定事由和其他条件。",
+"B|50|0|p|up|提起上诉|上诉条件|有上诉权的当事人不服尚未生效的一审裁判，可向上一级法院上诉。被判决承担义务或权益被减损的第三人也有上诉权。|判决书送达之日起 **15日内** 上诉。不予立案、驳回起诉、管辖异议裁定，自裁定书送达之日起 **10日内** 上诉。|上诉状原则上通过原审法院提出。直接向二审法院提出的，二审法院应在5日内移交原审法院。|法29、85、101；释101、107；民173|B1|一审原告、被告都上诉，谁是上诉人？|双方均为上诉人，法院对各方上诉一并审理。\nB1|50|1|p|copy|答辩与移送|上诉受理|原审法院收到上诉状后 **5日内** 发送副本。对方自收到副本之日起 **15日内** 提出答辩状。|原审法院收到答辩状后5日内将副本发送上诉人。对方不答辩不影响审理。|原审法院收到上诉状、答辩状后5日内，连同全部案卷、证据报送二审法院。|释108|B2|上诉状副本由哪一级法院发送？|由原审法院发送给其他当事人。\nB2|50|2|j|people|合议庭全面审查|审查范围|二审由合议庭审理。既审查原审判决或裁定，也审查被诉行政行为。|对原审的事实认定、法律适用和诉讼程序等进行全面审查，审查范围不限于上诉请求。|原则上开庭审理。符合法定条件的，可以不开庭审理。|法86、87|B3 B4|上诉人只质疑罚款数额，二审还审查处罚程序吗？|要审查。二审还应当审查被诉行政行为的合法性。\nB3|30|3|p|court|开庭审理|审理方式|二审以开庭为原则。合议庭听取各方的诉辩意见，调查事实，组织举证、质证及辩论。|当事人提出新的事实、证据或理由时，不满足法律规定的不开庭审理条件。|对新证据能否采纳，仍须另行审查。|法43、86、87|B5|一审已开庭，二审可以据此直接不开庭吗？|不能仅凭一审已开庭而免除二审开庭。\nB4|70|3|p|search|不开庭审理|审理方式|法院须经过阅卷、调查和询问当事人。|还须当事人没有提出新的事实、证据或理由，并且合议庭认为无须开庭，才可以不开庭审理。|即使不开庭，也要对原审裁判和被诉行政行为进行全面审查。|法86、87|B5|没有新证据就可以不开庭吗？|不能仅凭这一点决定。还要看有无新事实、新理由，是否完成法定审查以及合议庭的判断。\nB5|50|4|j|scale|二审裁判|裁判方式|《行政诉讼法》第88条规定，自收到上诉状之日起 **3个月内** 作出终审判决。特殊情况可按法定权限报批延长。|司法解释第50条对审限的计算另有说明，按立案至宣判或调解书送达计算，并扣除法定期间。|根据原裁判的事实认定、法律适用和诉讼程序，分别维持、纠正或发回重审等。|法88、89；释50、109|B6 B7 B8|原判基本事实不清、证据不足，只能发回重审吗？|二审也可以自行查清事实后改判。\nB6|16|5|r|check|维持原裁判|二审结果|原判决或裁定认定事实清楚、适用法律法规正确，且不存在应当撤销的程序错误时，二审法院依法驳回上诉，维持原判决或裁定。|处理原判决用判决，处理原裁定用裁定。||法89第1款第1项|B9|驳回上诉和驳回起诉是否相同？|驳回上诉是二审否定上诉主张。驳回起诉解决的是起诉是否符合法定条件。\nB7|50|5|r|edit|改判等处理|二审结果|原裁判认定事实错误或适用法律、法规错误，依法改判、撤销或变更。原判基本事实不清、证据不足，也可查清后改判。|改变原审判决时，应同时对被诉行政行为作出判决。|若原审错误裁定不予立案或驳回起诉，且起诉符合条件，应撤销裁定，指令原审法院立案或继续审理。|法89；释109、123|B9 L|撤销不予立案裁定后，二审直接判决行政行为违法吗？|起诉符合条件的，应指令原审法院依法立案，保留当事人的审级利益。\nB8|84|5|r|back|发回重审|二审结果|原判基本事实不清、证据不足，可以发回重审。遗漏当事人、违法缺席判决等严重违反法定程序的，应撤销原判并发回重审。|原审法院另行组成合议庭，按一审普通程序审理。重审判决后当事人再上诉，二审法院不得再次发回重审。|发回重审发生在上诉审中，需与生效裁判的再审相区分。|法82、89；释109|BR|发回重审后，当事人一致同意适用简易程序，可以吗？|不可以。发回重审案件依法排除简易程序。\nB9|33|6|r|check|终审裁判生效|裁判效力|实行两审终审。二审作出终局裁判后，当事人应依法履行，不再享有普通上诉权。|认为生效裁判有法定错误的，可依法申请再审。申请本身不停止生效裁判的执行。||法7、90、94|F|二审败诉还能向更高一级法院上诉吗？|不能再次普通上诉。可以在法定条件下申请再审。\nBR|84|6|p|court|原审法院重审|程序回转|原审法院另行组成合议庭，重新审理并作出一审裁判。|对重审后作出的一审判决不服，仍可在判决书送达之日起15日内上诉。||法82、85、89；释109|O|重审案件能由原合议庭继续审理吗？|应当另行组成合议庭。",
+"F|50|0|p|file|生效裁判或调解书|审判监督程序|一审上诉期满无人上诉，或二审作出终局裁判后，生效裁判可能成为审判监督的对象。生效调解书也可依法受到监督。|当事人可申请再审，法院可依职权启动，检察机关也可依法监督。三条途径各有适用条件。|再审属于特别纠错程序。仅提交再审申请，原生效判决、裁定仍继续执行。|法90—93；释110、118|FA FC FP|是否所有案件都要经历一审、二审和再审？|一审可以直接生效。二审由上诉引起，再审则须具备法定事由，经过相应程序才能启动。\nFA|16|1|p|user|当事人申请|申请再审|当事人一般应在裁判或调解书生效后 **6个月内** 向上一级法院提交再审申请书及相关材料。|新证据足以推翻原裁判、原裁判主要证据系伪造、裁判所依据的法律文书被撤销或变更、审判人员有贪污受贿等法定违法行为，这四类事由从知道或应当知道之日起算6个月。|申请再审不停止原生效判决、裁定的执行。|法90、91；释110、111|FS|发现原判适用法律错误，是否当然从发现时重新起算6个月？|不属于司法解释第110条列举的四类特殊起算事由。\nFC|50|1|p|court|法院依职权监督|法院监督|本院院长发现生效裁判有法定再审事由，或调解违反自愿原则、调解书内容违法，认为需要再审的，应提交审判委员会讨论决定。|最高法院对地方各级法院、上级法院对下级法院的相关生效裁判或调解书，符合法定条件的，有权提审或指令下级法院再审。||法92；释118|FD|院长能否直接决定本院案件再审？|应由院长提交审判委员会讨论决定。\nFP|84|1|p|scale|检察机关监督|检察监督|最高检察院对各级法院、上级检察院对下级法院生效裁判发现法定事由，或发现调解书损害国家利益、社会公共利益的，应提出抗诉。|地方各级检察院对同级法院发现相应情形，可提出检察建议并报上级备案，也可提请上级检察院抗诉。||法93；释124—127|FK|地方检察院可直接对同级法院的生效判决抗诉吗？|可向同级法院提出检察建议，或者提请上一级检察院向其同级法院抗诉。\nFS|16|2|j|search|审查再审申请|法院审查|自再审申请案件立案之日起 **6个月内** 审查，特殊情况经本院院长批准可延长。|法定事由包括不予立案或驳回起诉确有错误、新证据足以推翻原裁判、主要证据不足或未经质证或系伪造、适用法律法规确有错误。|还包括程序违法可能影响公正审判、遗漏诉讼请求、裁判依据文书被撤销或变更、审判人员贪污受贿、徇私舞弊或枉法裁判。|法91；释112—116|FD FR|申请和审查都有6个月，是否属于同一期限？|前者限制当事人提出申请的时间，后者约束法院审查申请的时间，起算点不同。\nFK|84|2|j|copy|抗诉或检察建议|监督方式|收到抗诉书，法院应在 **30日内** 裁定再审。符合法定条件的，可指令下一级法院再审。|收到再审检察建议，法院应组成合议庭，在 **3个月内** 审查。确有错误且需要再审的，裁定再审。决定不予再审的，书面回复检察院。|此前驳回当事人再审申请的裁定，不妨碍法院因检察监督依法再审。|释124—127|FD FN|收到再审检察建议，一定要再审吗？|法院须先审查。抗诉与再审检察建议引起的程序后果不同。\nFR|16|3|r|stop|驳回再审申请|申请审查结果|再审事由不成立、申请超期或超出法定事由范围等不符合条件的，法院裁定驳回再审申请。|法院驳回申请、逾期未作裁定，或再审判决、裁定有明显错误时，当事人可依法向检察院申请抗诉或检察建议。||释116、117|FP|申请检察监督必然引起再审吗？|申请只是请求检察机关审查。还需看是否符合法定监督条件及采取何种监督方式。\nFD|50|3|j|scale|决定再审|执行效力|再审事由成立且符合条件的，法院应裁定再审。法院依职权决定再审、依法因抗诉或检察建议裁定再审，也进入再审审理阶段。|决定再审后，原则上裁定 **中止原裁判、调解书的执行**。|支付抚恤金、最低生活保障费或社会保险待遇的案件，可以不中止执行。|法91—93；释116、118、124、126|FG|何时从“不停止执行”转为原则上中止执行？|区分当事人提交申请和法院决定再审。法院决定再审后，原则上裁定中止执行。\nFN|84|3|r|stop|不予再审|再审检察建议的处理|法院收到再审检察建议后，由合议庭审查。经审查决定不予再审的，应当书面回复人民检察院。|这一分支适用于再审检察建议。人民检察院依法提出抗诉的，接受抗诉的法院应当在收到抗诉书之日起30日内作出再审裁定。||释124、126|F|不予再审和驳回再审申请有何区别？|这里的不予再审是法院对再审检察建议的审查结果，驳回再审申请则是对当事人申请的处理。\nFG|50|4|p|people|另行组成合议庭|审理范围|法院应另行组成合议庭，围绕再审请求和被诉行政行为的合法性进行审理。超出原审诉讼请求且符合另案起诉条件的，告知另行起诉。|发现原生效裁判损害国家利益、社会公共利益或他人合法权益的，应一并审理。|先看是否由上级法院提审，再看原生效裁判由哪一审级作出。再审不得适用简易程序。|法82；释119、120|FI FII|原生效判决由一审法院作出，上级法院提审，按哪种程序审理？|上级法院提审适用二审程序，所作裁判为生效裁判。\nFI|30|5|p|court|按一审程序再审|审理程序|原生效裁判由一审法院作出，且不属于上级法院提审情形的，按照一审普通程序审理。|审限通常为 **6个月**，从再审立案的次日起算。依法作出的再审裁判可以上诉。|发现原裁判确有错误，可依法撤销并作出相应裁判，或裁定撤销并发回重新审理。|法81、82；释50、119、122|FU|再审后作出的判决一定是终审判决吗？|按一审程序再审作出的判决，当事人仍然可以上诉。\nFII|70|5|p|court|按二审程序再审|审理程序|原生效裁判由二审法院作出，或者案件由上级法院提审的，按照二审程序再审。|审限通常为 **3个月**，从再审立案的次日起算。所作判决、裁定发生法律效力。|发现原裁判确有错误，可依法撤销并作出相应裁判，或裁定撤销并发回重新审理。|法88；释50、119、122|FE|提审与指令再审的程序选择相同吗？|提审按二审程序。指令再审还应结合原生效裁判的审级判断。\nFU|30|6|r|up|依法可以上诉|再审裁判效力|按照一审程序再审作出的判决，当事人不服可自判决书送达之日起15日内上诉。对可上诉裁定不服的，上诉期为10日。|各方上诉期届满均未上诉的，裁判生效。||法85；释101、119|B E|按一审程序再审，一方及时上诉，接下来进入什么程序？|依法进入二审程序。\nFE|70|6|r|check|裁判发生效力|再审裁判效力|按二审程序再审所作的判决、裁定，是发生法律效力的判决、裁定。当事人应依法履行。|再审判决、裁定有明显错误的，可依规定申请检察监督。法院基于抗诉或检察建议作出再审裁判后，当事人再申请再审，法院不予立案。||法94；释117、119|A|再审中发现二审错误维持一审驳回起诉裁定，如何纠正？|撤销一审、二审裁定，指令一审法院审理。"];
+const names=['第一审程序','第二审程序','审判监督程序'],roots=['A','B','F'],tabs=[...document.querySelectorAll('nav button')],nodes={};
+tables.forEach((t,s)=>t.split('\n').forEach(row=>{const [id,x,y,kind,icon,name,cat,p1,p2,p3,refs,go,q,a]=row.split('|');nodes[id]={id,s,x:+x,y:+y,kind,icon,name,cat,paras:[p1,p2,p3].filter(Boolean),refs,go:go.split(' '),q,a}}))
+const books={
+法:['行政诉讼法','https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_58ff765df1624075b6da5507fe438b38.html'],
+释:['行政诉讼法司法解释','https://enipc.court.gov.cn/zh-cn/news/view-397.html'],
+期:['行政诉讼起诉期限司法解释','https://www.court.gov.cn/zixun/xiangqing/498801.html'],
+复:['行政复议法','https://fgw.sh.gov.cn/ys-nas-2.3.1-h5/20240129/bbd8a92bc2104675b9e66bb6ea21f07f.html'],
+例:['行政复议法实施条例','https://hca.miit.gov.cn/zwgk/zcwj/flfg/art/2026/art_d9e594ea42ec4281aff00e309b40618b.html'],
+民:['民事诉讼法','https://ipc.court.gov.cn/zh-cn/news/view-6231.html']};
+const links=[
+'A-D A-R D-C R-C C-M C-N C-L L-Y L-X L-O L-S S-O O-H S-H H-W H-T H-J J-U J-E',
+'B-B1 B1-B2 B2-B3 B2-B4 B3-B5 B4-B5 B5-B6 B5-B7 B5-B8 B6-B9 B7-B9 B8-BR',
+'F-FA F-FC F-FP FA-FS FC-FD FP-FK FS-FR FS-FD FK-FD FK-FN FD-FG FG-FI FG-FII FI-FU FII-FE'
+];
+const captions=[[['O','合议制 · 6个月',-1],['S','独任制 · 45日',1]],[['B3','原则',-1],['B4','例外',1]],[['FI','原一审生效，未提审',-1],['FII','原二审生效或提审',1]]];
+const graph=$('graph'),mobile=matchMedia('(max-width:940px)'),narrow=matchMedia('(max-width:600px)');
+let here='A',phase=-1,historyStack=[];
+function chart(s){
+ phase=s;tabs.forEach((b,i)=>{b.classList.toggle('on',i===s);b.setAttribute('aria-pressed',i===s)});$('stage').textContent=names[s]+'流程';
+ graph.innerHTML='<svg id="edges" aria-hidden="true"></svg>';
+ const rows=s?7:8;
+ Object.values(nodes).filter(n=>n.s===s).forEach(n=>{
+ let b=document.createElement('button');b.className='node '+n.kind;b.id='n'+n.id;b.style.left=n.x+'%';b.style.top=((n.y+.5)*100/rows)+'%';b.style.setProperty('--height',(s?8.4:7.47)+'%');b.innerHTML=ic(n.icon)+'<span>'+n.name+'</span>';b.onclick=()=>visit(n.id);graph.append(b)
+ })
+}
+function lines(){
+ const rect=graph.getBoundingClientRect(),w=rect.width,h=rect.height;
+ if(!w||!h)return;
+ const box=id=>{let b=$('n'+id).getBoundingClientRect();return {x:b.x-rect.x+b.width/2,y:b.y-rect.y+b.height/2,l:b.left-rect.x,r:b.right-rect.x,t:b.top-rect.y,b:b.bottom-rect.y}};
+ let svg='',active='',aux='';const colors=['#8fa8c6','#236ad1'];
+ const head=colors.map((c,i)=>'<marker id="m'+i+'" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="9" refX="7" refY="4.5" orient="auto-start-reverse"><path fill="'+c+'" d="M0 0L8 4.5L0 9Z"/></marker>').join('');
+ graph.querySelectorAll('.edgeLabel').forEach(n=>n.remove());
+ function label(x,y,t){let l=document.createElement('span');l.className='edgeLabel';l.style.left=x+'px';l.style.top=y+'px';l.textContent=t;graph.append(l)}
+ for(let edge of links[phase].split(' ')){
+ const [a,b]=edge.split('-'),p=box(a),q=box(b),on=+(a===here||(edge==='C-M'&&here==='M')),hor=nodes[a].y===nodes[b].y;
+ let d;
+ if(hor){const f=p.x<q.x;d='M'+(f?p.r:p.l)+' '+p.y+' H'+(f?q.l-2:q.r+2);
+ if(edge==='S-O'&&!narrow.matches)label((p.x+q.x)/2,p.y-14,'可转为');
+ }else{let m=(p.b+q.t)/2;
+ d='M'+p.x+' '+p.b+' V'+m+' H'+q.x+' V'+(q.t-2);
+ if(edge==='FS-FD'||edge==='FK-FD'){d='M'+p.x+' '+p.b+' V'+m+' H'+(q.x+(edge==='FS-FD'?-1:1)*(q.r-q.l)*.32)+' V'+(q.t-2)}
+ if(edge==='FK-FN'&&!narrow.matches)label(p.x,m,'建议未获采纳');
+ if(edge==='FC-FD'&&!narrow.matches)label(p.x,p.y+(q.y-p.y)*.5,'依法决定');
+ }
+ const path='<path d="'+d+'" fill="none" stroke="'+colors[on]+'" stroke-width="'+(on?2.3:1.65)+'" stroke-linejoin="round" marker-end="url(#m'+on+')" '+(edge==='C-M'?'marker-start="url(#m'+on+')"':'')+' '+(['S-O','C-M','H-T','H-W','L-Y','L-X','FK-FN'].includes(edge)?'stroke-dasharray="5 3"':'')+'/>';
+ if(on)active+=path;else svg+=path;
+ }
+ $('edges').innerHTML='<defs>'+head+'</defs>'+svg+active;
+ if(!narrow.matches)for(let [key,t,sign] of captions[phase]){let b=box(key);label(sign===-1?w*.087:w*.913,b.y,t)}
+}
+function visit(id,save=true,reveal=true){
+ let n=nodes[id];if(!n)return;
+ if(save&&here!==id)historyStack.push(here);
+ here=id;if(n.s!==phase)chart(n.s);
+ graph.querySelectorAll('.node').forEach(b=>{const hit=b.id==='n'+id;b.classList.toggle('selected',hit);b.setAttribute('aria-pressed',hit)});
+ $('group').textContent=tabs[n.s].textContent+'  /  '+n.cat;
+ $('title').textContent=n.name;
+ let refs=n.refs.split('；').map(r=>{let [name,url]=books[r[0]],v=r.slice(1).replace(/^(\d+)第/,'$1条第');return '<a title="联网查阅法条原文" target="_blank" rel="noopener noreferrer" href="'+url+'">《'+name+'》第'+v+(v.endsWith('项')?'':'条')+ic('link')+'</a>'}).join('');
+ $('explanation').innerHTML='<div class="cap">'+ic('file')+'程序要点</div>'+n.paras.map(t=>'<p>'+t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')+'</p>').join('')+'<div class="law"><div class="cap">'+ic('book')+'法律依据</div><div class="refs">'+refs+'</div></div><details><summary><span class="cap">'+ic('question')+'课堂思考</span>'+n.q+'</summary><p>'+n.a+'</p></details>';
+ $('explanation').scrollTop=0;
+ $('explanation').querySelector('details').ontoggle=e=>{if(e.target.open)$('explanation').scrollTop=$('explanation').scrollHeight};
+ $('prev').disabled=!historyStack.length;
+ let target=$('dest');target.replaceChildren();target.classList.toggle('multi',n.go.length>1);target.classList.toggle('four',n.go.length===4);
+ const routes={'FN-F':'返回再审起点','Y-L':'继续审理','FG-FI':'一审程序','FG-FII':'二审程序','N-B':'提起上诉','X-B':'提起上诉','B7-L':'指令立案或续审','BR-O':'回到一审','W-A':'回到起点','FE-A':'回到起点','T-F':'查看再审条件','U-B':'进入二审','B9-F':'查看再审条件','E-F':'查看再审条件','FR-FP':'了解检察监督','FK-FD':'依法启动再审','FC-FD':'符合条件，决定再审','M-C':'返回立案审查','B7-B9':'终审生效','FU-B':'提起上诉','S-O':'转普通程序'};
+ const compact={L:'立案',M:'补正',N:'不予立案',O:'普通',S:'简易',X:'驳回起诉',J:'裁判',T:'调解',W:'撤诉',B6:'维持',B7:'改判等',B8:'发回重审',FA:'当事人',FC:'法院',FP:'检察院'};
+ n.go.forEach(k=>{let b=document.createElement('button');b.className='forward';b.title=nodes[k].name;b.textContent=routes[id+'-'+k]||(n.go.length===3?compact[k]:nodes[k].name);if(n.go.length===1)b.innerHTML+=ic('right');b.onclick=()=>visit(k);target.append(b)})
+ if(mobile.matches)$('panel').classList.toggle('show',reveal);
+ lines()
+}
+function start(i){historyStack=[];visit(roots[i],false,false)}
+function hide(){$('panel').classList.remove('show')}
+tabs.forEach((b,i)=>b.onclick=()=>start(i));$('reset').onclick=()=>start(phase);
+$('hide').onclick=hide;$('prev').onclick=()=>{if(historyStack.length)visit(historyStack.pop(),false)};
+document.addEventListener('click',e=>{if(mobile.matches&&!$('panel').contains(e.target)&&!e.target.closest('.node,.time')&&!$('times').open)hide()},true);
+document.addEventListener('keydown',e=>{if($('times').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(e.key==='ArrowLeft')$('prev').click();else $('dest').firstChild.click()}})
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('当前窗口未开放全屏权限。请在电脑浏览器打开文件，按 F11 全屏。')}};
+document.addEventListener('fullscreenchange',()=>{let t=document.fullscreenElement?'退出全屏':'全屏展示';$('full').querySelector('span').textContent=t;$('full').setAttribute('aria-label',t)});
+const deadlines=[
+[['直接起诉','6个月','知道或应当知道行为内容及实施主体','D'],['复议后起诉','15日','收到决定书，或复议期限届满后依法起诉','R'],['立案审查','7日','当场不能判断时，自接收起诉状起','C'],['被告提出管辖异议','15日','收到起诉状副本','Y'],['普通程序答辩举证','15日','被告收到起诉状副本','L'],['一审普通程序','6个月','立案之日','O'],['一审简易程序','45日','立案之日','S']],
+[['不服一审判决','15日','判决书送达','B'],['不服可上诉裁定','10日','裁定书送达','B'],['上诉答辩','15日','收到上诉状副本','B1'],['二审审限','3个月','依第88条自收到上诉状起，另见司法解释第50条','B5']],
+[['当事人申请再审','6个月','裁判或调解书生效，特殊情形另计','FA'],['法院审查申请','6个月','再审申请案件立案','FS'],['抗诉后裁定再审','30日','收到抗诉书','FK'],['审查再审检察建议','3个月','收到再审检察建议','FK'],['按一审程序再审','6个月','再审立案次日','FI'],['按二审程序再审','3个月','再审立案次日','FII']]];
+$('list').innerHTML='<p class="note">以下列出一般期限及起算依据。点击任一行，跳转到相应节点查看适用条件。</p>'+deadlines.map((v,s)=>'<h3>'+names[s]+'</h3>'+v.map(([x,y,z,k])=>'<button class="time" data-key="'+k+'"><span>'+x+'</span><strong>'+y+'</strong><span>'+z+'</span>'+ic('right')+'</button>').join('')).join('')+'<p class="note">具体计算还须考虑特别规定、期间扣除和法定延长等情形。法条链接需联网查看。</p>';
+$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('times').close();visit(b.dataset.key)});
+$('clock').onclick=()=>{$('times').showModal();$('times').scrollTop=0};$('close').onclick=()=>$('times').close();
+$('times').onclick=e=>{if(e.target===$('times'))$('times').close()};
+start(0);new ResizeObserver(lines).observe(graph);
+</script></body></html>
